@@ -312,17 +312,17 @@ export default function Node({ node, isSelected, onDrag, onAddClick }: NodeProps
         onTouchStart={handleTouchStart}
         onMouseMove={handleMouseMove}
         onMouseEnter={() => {
-          // Сбрасываем позицию при входе - верх по центру
+          // Reset position on enter - top center
           setBtnPosition({ x: size.width / 2 - 14, y: -20 })
         }}
         onClick={handleConnectClick}
       >
-        {/* Тип ноды */}
+        {/* Node type */}
         <div className="absolute top-2 left-2 text-foreground-muted opacity-50">
           {getNodeTypeIcon()}
         </div>
-        
-        {/* Кнопка + */}
+
+        {/* + Button */}
         <motion.button
           ref={addButtonRef}
           className="add-button absolute z-30 w-7 h-7 glass-strong rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-colors shadow-lg opacity-0 group-hover:opacity-100"
@@ -344,7 +344,7 @@ export default function Node({ node, isSelected, onDrag, onAddClick }: NodeProps
           onClick={(e) => {
             e.stopPropagation()
             e.preventDefault()
-            // Создаём ноду сразу в координатах клика
+            // Create node at click coordinates
             onAddClick(node.id, e.clientX, e.clientY)
           }}
         >
@@ -353,7 +353,7 @@ export default function Node({ node, isSelected, onDrag, onAddClick }: NodeProps
           </svg>
         </motion.button>
         
-        {/* Контент ноды */}
+        {/* Node content */}
         <div className="p-4 flex flex-col items-center justify-center h-full">
           {node.type === 'photo' && node.imageUrl ? (
             <img 

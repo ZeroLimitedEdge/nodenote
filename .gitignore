@@ -9,6 +9,11 @@ coverage/
 # Production
 dist/
 build/
+release/
+
+# Electron
+electron/dist/
+electron/build/
 
 # Environment
 .env
@@ -16,6 +21,8 @@ build/
 .env.development.local
 .env.test.local
 .env.production.local
+# Never commit .env files with secrets
+*.env
 
 # Logs
 npm-debug.log*

@@ -1,7 +1,12 @@
 // Data encryption utilities
 // Using Web Crypto API for client-side encryption
 
-const ENCRYPTION_KEY = 'nodenote-encryption-key-v1'
+// Encryption salt from environment variable (required)
+const ENCRYPTION_SALT = import.meta.env.VITE_ENCRYPTION_SALT || 'nodenote-default-salt-v1'
+
+if (!import.meta.env.VITE_ENCRYPTION_SALT) {
+  console.warn('Warning: VITE_ENCRYPTION_SALT is not set. Using default salt.')
+}
 
 // Generate encryption key from password
 export async function generateEncryptionKey(password: string): Promise<CryptoKey> {
@@ -17,7 +22,7 @@ export async function generateEncryptionKey(password: string): Promise<CryptoKey
   return crypto.subtle.deriveKey(
     {
       name: 'PBKDF2',
-      salt: encoder.encode(ENCRYPTION_KEY),
+      salt: encoder.encode(ENCRYPTION_SALT),
       iterations: 100000,
       hash: 'SHA-256'
     },
@@ -49,7 +54,7 @@ export async function encryptData(data: any, key: CryptoKey | string): Promise<s
   return JSON.stringify({ iv: ivArray, data: encryptedArray })
 }
 
-// Расшифровка данных
+// Decrypt data
 export async function decryptData<T>(encryptedString: string, key: CryptoKey): Promise<T> {
   const { iv, data } = JSON.parse(encryptedString)
   const decoder = new TextDecoder()

@@ -1,101 +1,101 @@
 # nodenote
 
-Веб-приложение для заметок в виде древовидных нод с поддержкой mermaid-диаграмм.
+Web-based note-taking application with tree-structured nodes and mermaid diagram support.
 
-## 🚀 Особенности
+## 🚀 Features
 
-- **Бесконечный холст** — зум и перетаскивание
-- **Ноды-пузыри** — клик по холсту создаёт ноду с мгновенным редактированием
-- **Древовидная структура** — связывайте ноды между собой
-- **Mermaid-диаграммы** — импорт диаграмм как нод
-- **Пространства** — коллекция проектов/рабочих областей
-- **Синхронизация** — Supabase для аутентификации и хранения
-- **Дизайн** — черно-белая тема с glassmorphism эффектами
+- **Infinite canvas** — zoom and pan
+- **Bubble nodes** — click on canvas to create a node with instant editing
+- **Tree structure** — connect nodes together
+- **Mermaid diagrams** — import diagrams as nodes
+- **Spaces** — collection of projects/workspaces
+- **Sync** — Supabase for authentication and storage
+- **Design** — black & white theme with glassmorphism effects
 
-## 🛠 Стек
+## 🛠 Tech Stack
 
 - React + TypeScript
 - Vite
 - Tailwind CSS v4
-- Framer Motion (анимации)
-- Zustand (состояние)
-- Supabase (auth + БД)
+- Framer Motion (animations)
+- Zustand (state management)
+- Supabase (auth + database)
 
-## 📦 Установка
+## 📦 Installation
 
 ```bash
 npm install
 ```
 
-## ⚙️ Настройка
+## ⚙️ Setup
 
-1. Создайте проект на [Supabase](https://supabase.com)
-2. Скопируйте `.env.example` в `.env`:
+1. Create a project on [Supabase](https://supabase.com)
+2. Copy `.env.example` to `.env`:
 ```bash
 cp .env.example .env
 ```
-3. Заполните `.env` вашими ключами Supabase
+3. Fill in `.env` with your Supabase keys
 
-## 🏃 Запуск
+## 🏃 Running
 
 ```bash
 npm run dev
 ```
 
-Приложение откроется на `http://localhost:5173`
+The app will open at `http://localhost:5173`
 
-## 📁 Структура
+## 📁 Structure
 
 ```
 src/
 ├── components/
-│   ├── Canvas/         # Холст
-│   ├── Node/           # Компонент ноды
-│   ├── Toolbar/        # Панель инструментов
-│   ├── SpaceMenu/      # Меню пространств
-│   ├── MermaidEditor/  # Редактор mermaid
-│   └── Auth/           # Аутентификация
+│   ├── Canvas/         # Canvas component
+│   ├── Node/           # Node component
+│   ├── Toolbar/        # Toolbar
+│   ├── SpaceMenu/      # Spaces menu
+│   ├── MermaidEditor/  # Mermaid editor
+│   └── Auth/           # Authentication
 ├── store/
-│   ├── canvasStore.ts  # Состояние холста
-│   └── spaceStore.ts   # Состояние пространств
+│   ├── canvasStore.ts  # Canvas state
+│   └── spaceStore.ts   # Spaces state
 ├── types/
-│   └── index.ts        # TypeScript типы
+│   └── index.ts        # TypeScript types
 └── lib/
-    └── supabase.ts     # Supabase клиент
+    └── supabase.ts     # Supabase client
 ```
 
-## 🎯 Использование
+## 🎯 Usage
 
-### Создание ноды
-- **Клик по холсту** → новая нода с полем ввода
-- **Enter** → сохранить ноду
-- **Esc** → сохранить и выйти
+### Creating nodes
+- **Click on canvas** → new node with input field
+- **Enter** → save node
+- **Esc** → save and exit
 
-### Управление
-- **Перетаскивание** — зажать ЛКМ на ноде
-- **Зум** — Ctrl + колесо мыши
-- **Пан** — перетаскивание фона
-- **Связь** — кнопка `+` на ноде создаёт дочернюю
+### Controls
+- **Drag** — hold LMB on node
+- **Zoom** — Ctrl + mouse wheel
+- **Pan** — drag background
+- **Connect** — `+` button on node creates a child
 
-### Пространства
-- Откройте меню пространств (иконка папки)
-- Создайте новое пространство
-- Переключайтесь между проектами
+### Spaces
+- Open spaces menu (folder icon)
+- Create a new space
+- Switch between projects
 
 ### Mermaid
-1. Нажмите "Добавить" → "Mermaid диаграмма"
-2. Введите код диаграммы:
+1. Click "Add" → "Mermaid Diagram"
+2. Enter diagram code:
 ```
 graph TD
   A --> B
   B --> C
   B --> D
 ```
-3. Нажмите "Создать ноды"
+3. Click "Create Nodes"
 
-### Экспорт
-- Кнопка "Экспорт" → скачает JSON со всеми нодами
+### Export
+- "Export" button → downloads JSON with all nodes
 
-## 📝 Лицензия
+## 📝 License
 
 MIT
